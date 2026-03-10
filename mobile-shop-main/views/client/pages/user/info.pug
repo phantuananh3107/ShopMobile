@@ -1,0 +1,91 @@
+extends ../../layouts/default.pug
+
+block main 
+    .profile
+        .container
+            .row.mb-3
+                .col-12.d-flex.align-items-center.flex-column
+                    img(src="/client/images/user-icon-profile.jpg" alt="Image")
+                    h2.profile-title Thông tin tài khoản
+                .col-12
+                    form.form-user(
+                        action=`/user/info/edit/${user.id}?_method=PATCH`
+                        method="POST"
+                    )
+                        .input-group.mb-4
+                            .input-group-prepend
+                                span.input-group-text
+                                    i.fa-regular.fa-user
+                            input.form-control(
+                                type="text" 
+                                placeholder="Họ và tên" 
+                                name="fullName"
+                                value=user.fullName
+                                required
+                            )
+                        .input-group.mb-4
+                            .input-group-prepend
+                                span.input-group-text#email
+                                    i.fa-regular.fa-envelope
+                            input.form-control(
+                                type="email" 
+                                placeholder="Email" 
+                                name="email"
+                                value=user.email
+                                required
+                            )
+                        button.button-user(type="submit") Cập nhật thông tin
+
+    .history
+        .container 
+            .row.mb-3
+                .col-12
+                    h2.profile-title.mb-1 Lịch sử mua hàng
+            .row.mb-3 
+                .col-12
+                    table(
+                        class="table table-hover table-sm table-user table-bordered"
+                    )
+                        thead
+                            tr 
+                                th STT
+                                th Tên sản phẩm  
+                                th Ảnh minh họa
+                                th Giá 
+                                th Giảm giá 
+                                th Số lượng
+                                th Thành tiền
+                                th Tổng tiền
+                                th Trạng thái
+                        tbody
+                            tbody 
+                                each history, index in historyOrders
+                                        each item, indexItem in history.products
+                                            tr 
+                                                if indexItem === 0
+                                                    th(rowspan=history.products.length) #{index + 1}
+                                                th #{item.productInfo.title}
+                                                th 
+                                                    img(
+                                                        src=item.productInfo.thumbnail
+                                                        style="width: 100px; height: 100px"
+                                                    )
+                                                th #{item.productInfo.price.toLocaleString('vi-VN')}đ
+                                                th #{item.productInfo.discountPercentage}%
+                                                th #{item.quantity}
+                                                th #{item.totalPrice.toLocaleString('vi-VN')}đ 
+                                                if indexItem === 0
+                                                    th(rowspan=history.products.length) #{history.totalPrice.toLocaleString('vi-VN')}đ
+                                                if indexItem === 0
+                                                    th(rowspan=history.products.length) 
+                                                        if(history.status == "initial")
+                                                            span(class="badge badge-warning") Chờ xác nhận 
+                                                        else if history.status == "confirm"
+                                                            span(class="badge badge-info") Đã xác nhận 
+                                                        else if history.status == "finish"
+                                                            span(class="badge badge-success") Đã giao 
+                                                        else if history.status == "cancel"
+                                                            span(class="badge badge-danger") Đã hủy 
+
+
+                    

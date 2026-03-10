@@ -1,0 +1,87 @@
+extends ../../layouts/default.pug
+
+block main
+    h2(class="mb-4") Quản lý đơn hàng
+
+    .card-mb-3.mb-3
+        .card-header.table-title Tổng doanh thu: 
+            b(style="color: orange").revenue 0
+
+    .card-mb-3.mb-3
+        .card-header.table-title Đơn hàng
+            .card-body
+                table(
+                    class="table table-hover table-sm table-user table-bordered"
+                )
+                    thead
+                        tr 
+                            th STT
+                            th Mã đơn hàng
+                            th Thông tin khách hàng 
+                            th Tổng đơn hàng 
+                            th Trạng thái
+                            th Hành động
+                    tbody
+                        each item, index in orderDetail
+                            tr 
+                                td #{index + 1}
+                                td #{item.id}
+                                td #{item.userInfo.fullName}
+                                td(
+                                    total-price=item.totalPrice
+                                    status-end=item.status
+                                )  #{item.totalPrice.toLocaleString('vi-VN')}đ
+                                td
+                                    if(item.status == "initial")
+                                        span(class="badge badge-warning") Chờ xác nhận 
+                                    else if item.status == "confirm"
+                                        span(class="badge badge-info") Đã xác nhận 
+                                    else if item.status == "finish"
+                                        span(class="badge badge-success") Đã giao 
+                                    else if item.status == "cancel"
+                                        span(class="badge badge-danger") Đã hủy 
+                                td 
+                                    a(
+                                        href=`${prefixAdmin}/orders/detail/${item.id}`
+                                        class="btn btn-secondary btn-sm"
+                                    ) Chi tiết
+
+                                    if item.status == "initial"
+                                        a(
+                                            href="javascript:;"
+                                            data-status="confirm"
+                                            data-id=item.id
+                                            button-change-status
+                                            class="btn btn-info btn-sm ml-1"
+                                        ) Duyệt đơn 
+                                        a(
+                                            href="javascript:;"
+                                            data-status="cancel"
+                                            data-id=item.id
+                                            button-change-status
+                                            class="btn btn-danger btn-sm ml-1"
+                                        ) Hủy đơn
+                                    else if item.status == "confirm"
+                                        a(
+                                            href="javascript:;"
+                                            data-status="finish"
+                                            data-id=item.id
+                                            button-change-status
+                                            class="btn btn-success btn-sm ml-1"
+                                        ) Hoàn thành 
+                                        a(
+                                            href="javascript:;"
+                                            data-status="cancel"
+                                            data-id=item.id
+                                            button-change-status
+                                            class="btn btn-danger btn-sm ml-1"
+                                        ) Hủy đơn
+
+    form(
+        action=""
+        method="POST"
+        id="form-change-status"
+        data-path=`${prefixAdmin}/orders/change-status`
+    ) 
+
+    script(src="/admin/js/changeStatus.js") 

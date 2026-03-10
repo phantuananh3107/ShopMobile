@@ -1,0 +1,59 @@
+extends ../../layouts/default.pug 
+
+block main 
+    h2(class="mb-4") Chi tiết hóa đơn (Mã đơn hàng: #{orderDetail.id})
+
+    .card-mb-3.mb-3
+        .card-header.table-title Thông tin khách hàng
+            .card-body
+                if(orderDetail.userInfo) 
+                    div(class="mb-2" style="font-size: 16px") Họ tên: <b>#{orderDetail.userInfo.fullName}</b>
+                    div(class="mb-2" style="font-size: 16px") Số điện thoại: <b>#{orderDetail.userInfo.phone}</b>
+                    div(class="mb-2" style="font-size: 16px") Địa chỉ: <b>#{orderDetail.userInfo.address}</b>
+
+    .card-mb-3.mb-3
+        .card-header.table-title Thông tin đơn hàng
+            .card-body
+                    if(orderDetail.status)
+                        div(class="mb-2" style="font-size: 16px")
+                            span Trạng thái: 
+                            if(orderDetail.status == "initial")
+                                span(class="badge badge-warning") Chờ xác nhận 
+                            else if orderDetail.status == "confirm"
+                                span(class="badge badge-info") Đã xác nhận 
+                            else if orderDetail.status == "finish"
+                                span(class="badge badge-success") Đã giao 
+                            else if orderDetail.status == "cancel"
+                                span(class="badge badge-danger") Đã hủy
+                    if(orderDetail)
+                        div(class="mb-2" style="font-size: 16px")
+                            span Tổng đơn hàng: 
+                                b(style="color: green") #{orderDetail.totalPrice.toLocaleString('vi-VN')}đ
+                        div(class="mb-2" style="font-size: 16px")
+                            div(class="mb-4" style="font-size: 16px") Danh sách sản phẩm:
+                                table(
+                                        class="table table-hover table-sm table-user table-bordered"
+                                    )
+                                        thead
+                                            tr 
+                                                th STT
+                                                th Tên sản phẩm  
+                                                th Ảnh minh họa
+                                                th Giá 
+                                                th Giảm giá 
+                                                th Số lượng
+                                                th Thành tiền
+                                        tbody 
+                                            each item, index in orderDetail.products
+                                                tr 
+                                                    th #{index + 1}
+                                                    th #{item.productInfo.title}
+                                                    th 
+                                                        img(
+                                                            src=item.productInfo.thumbnail
+                                                            style="width: 100px; height: 80px"
+                                                        )
+                                                    th #{item.productInfo.price.toLocaleString('vi-VN')}đ
+                                                    th #{item.productInfo.discountPercentage}%
+                                                    th #{item.quantity}
+                                                    th #{item.totalPrice.toLocaleString('vi-VN')}đ

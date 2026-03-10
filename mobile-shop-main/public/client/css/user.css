@@ -1,0 +1,99 @@
+.user {
+    width: 65%;
+    margin: 180px auto 60px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, .13);
+    background: #fff;
+    border-radius: 8px;
+    padding: 30px 20px;
+}
+
+.user img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.user-title {
+    font-size: 24px;
+    font-weight: 700;
+    padding-bottom: 6px;
+    margin-bottom: 0;
+}
+
+.user .line {
+    width: 90px;
+    height: 3px;
+    background: var(--color-two);
+    margin-bottom: 30px;
+}
+
+.user input:focus,
+.profile input:focus {
+    box-shadow: none;
+}
+
+.button-user {
+    width: 100%;
+    border: none;
+    margin-top: 12px;
+    margin-bottom: 8px;
+    padding: 10px 10px;
+    background: var(--color-two);
+    color: #fff;
+    font-weight: 700;
+    border-radius: 8px;
+}
+
+.user span {
+    background: var(--color-two);
+    color: #fff;
+}
+
+.user a {
+    font-weight: 700;
+    color: var(--color-two);
+}
+
+.user-desc {
+    font-size: 14px;
+}
+
+.profile {
+    width: 40%;
+    margin: 180px auto 60px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, .13);
+    background: #fff;
+    border-radius: 8px;
+    padding: 30px 20px;
+}
+
+.profile img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+}
+
+.profile-title {
+    font-size: 24px;
+    font-weight: 700;
+    margin-top: 10px;
+    margin-bottom: 30px;
+}
+
+.history .container {
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, .13);
+    border-radius: 8px;
+    padding: 0 20px 16px;
+    margin-bottom: 40px;
+}
+
+
+.history thead {
+    background: var(--color-three);
+    color: #fff;
+}
+
+.history tbody {
+    font-size: 14px;
+}

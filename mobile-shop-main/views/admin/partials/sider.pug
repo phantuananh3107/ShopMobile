@@ -1,0 +1,17 @@
+.sider
+    .inner-menu 
+        ul 
+            li.nav-link(class=currentPage === 'dashboard' ? 'active' : '')
+                i.fa-solid.fa-house
+                a(href=`${prefixAdmin}/dashboard`) Tổng quan
+            li.nav-link(class=currentPage === 'product' ? 'active' : '') 
+                i.fa-solid.fa-mobile
+                a(href=`${prefixAdmin}/products`) Bảo trì sản phẩm
+            li.nav-link(class=currentPage === 'account' ? 'active' : '') 
+                i.fa-solid.fa-circle-user
+                a(href=`${prefixAdmin}/accounts`) Quản lý tài khoản
+            li.nav-link(class=currentPage === 'order' ? 'active' : '') 
+                i.fa-solid.fa-cart-shopping
+                a(href=`${prefixAdmin}/orders`) Quản lý đơn hàng
+
+            
